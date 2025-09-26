@@ -1,13 +1,12 @@
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Invoicer_API.Data;
-using Invoicer_API.DTOs.User;
+using Invoicer_API.DTOs.UserDTOs;
 using Invoicer_API.DTOs.Validation;
-using Invoicer_API.Services;
-using Invoicer_API.Services.Invoice;
-using Invoicer_API.Services.InvoiceRow;
-using Invoicer_API.Services.User;
-using Microsoft.AspNetCore.Identity.Data;
+
+using Invoicer_API.Services.InvoiceRowServices;
+using Invoicer_API.Services.InvoiceServices;
+using Invoicer_API.Services.UserServices;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

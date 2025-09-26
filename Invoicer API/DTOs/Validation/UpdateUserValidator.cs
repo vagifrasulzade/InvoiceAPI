@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
-using Invoicer_API.DTOs.User;
+using Invoicer_API.DTOs.UserDTOs;
+
 
 namespace Invoicer_API.DTOs.Validation;
 

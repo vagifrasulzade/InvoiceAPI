@@ -1,9 +1,8 @@
 ﻿
-using Invoicer_API.DTOs.User;
+using FluentValidation;
+using Invoicer_API.DTOs.UserDTOs;
 using Invoicer_API.DTOs.Validation;
-using Invoicer_API.Models;
-using Invoicer_API.Services.User;
-using Microsoft.AspNetCore.Http;
+using Invoicer_API.Services.UserServices;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Invoicer_API.Controllers;

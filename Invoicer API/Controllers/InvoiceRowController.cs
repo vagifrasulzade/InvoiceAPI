@@ -1,8 +1,10 @@
-﻿using Invoicer_API.DTOs.InvoiceRow;
-using Invoicer_API.Services.InvoiceRow;
+﻿using Invoicer_API.Data;
+using Invoicer_API.DTOs.InvoiceRowDTOs;
+using Invoicer_API.Services.InvoiceRowServices;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Invoicer_API.Controllers;
 
@@ -11,9 +13,12 @@ namespace Invoicer_API.Controllers;
 public class InvoiceRowController : ControllerBase
 {
     private readonly IInvoiceRowService _invoiceRow;
-    public InvoiceRowController(IInvoiceRowService invoiceRow)
+    private readonly AppDbContext _db;
+    public InvoiceRowController(IInvoiceRowService invoiceRow,AppDbContext db)
     {
         _invoiceRow = invoiceRow;
+        _db = db;
+
     }
     [HttpGet("[action]")]
     public async Task<IActionResult> GetAll(string search)
@@ -30,11 +35,13 @@ public class InvoiceRowController : ControllerBase
     }
     [HttpPost("[action]")]
     public async Task<IActionResult> Create([FromBody] CreateInvoiceRowDTO dto)
-     {
-         var invoiceExits = await _invoiceRow.CreateInvoiceRowAsync(dto);
-            if (invoiceExits == null) return BadRequest("Failed to create Invoice Row.");
+    {
 
-            var invoicerow = await _invoiceRow.CreateInvoiceRowAsync(dto);
+        var invoiceExists = await _db.Invoices.AnyAsync(i => i.Id == dto.InvoiceId);
+        if(!invoiceExists) return BadRequest(new { error = "Invalid invoiceId: user not found." });
+
+
+        var invoicerow = await _invoiceRow.CreateInvoiceRowAsync(dto);
             return Ok(invoicerow);
 
     }

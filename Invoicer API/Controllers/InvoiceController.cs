@@ -1,10 +1,7 @@
 ﻿using Invoicer_API.Data;
-using Invoicer_API.DTOs.Invoice;
+using Invoicer_API.DTOs.InvoiceDTOs;
 using Invoicer_API.DTOs.Pagination;
-using Invoicer_API.DTOs.User;
-using Invoicer_API.Models;
-using Invoicer_API.Services.Invoice;
-using Microsoft.AspNetCore.Http;
+using Invoicer_API.Services.InvoiceServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

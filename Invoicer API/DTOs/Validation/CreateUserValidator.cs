@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
-using Invoicer_API.DTOs.User;
+
+using Invoicer_API.DTOs.UserDTOs;
 
 namespace Invoicer_API.DTOs.Validation;
 
@@ -15,5 +16,7 @@ public class CreateUserValidator: AbstractValidator<CreateUserDTO>
         RuleFor(x => x.Password).Password();
         RuleFor(x => x.PhoneNumber).PhoneNumber();
     }
+
+    
 }
 

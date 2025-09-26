@@ -46,7 +46,7 @@
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "Invoicer_API.DTOs.Invoice.CreateInvoiceDTO",
+        "Type": "Invoicer_API.DTOs.InvoiceDTOs.CreateInvoiceDTO",
         "IsRequired": true
       }
     ],
@@ -83,7 +83,7 @@
       },
       {
         "Name": "dto",
-        "Type": "Invoicer_API.DTOs.Invoice.UpdateInvoiceDTO",
+        "Type": "Invoicer_API.DTOs.InvoiceDTOs.UpdateInvoiceDTO",
         "IsRequired": true
       }
     ],
@@ -191,7 +191,7 @@
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "Invoicer_API.DTOs.InvoiceRow.CreateInvoiceRowDTO",
+        "Type": "Invoicer_API.DTOs.InvoiceRowDTOs.CreateInvoiceRowDTO",
         "IsRequired": true
       }
     ],
@@ -260,7 +260,7 @@
       },
       {
         "Name": "dto",
-        "Type": "Invoicer_API.DTOs.InvoiceRow.UpdateInvoiceRowDTO",
+        "Type": "Invoicer_API.DTOs.InvoiceRowDTOs.UpdateInvoiceRowDTO",
         "IsRequired": true
       }
     ],
@@ -292,7 +292,7 @@
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "Invoicer_API.DTOs.User.CreateUserDTO",
+        "Type": "Invoicer_API.DTOs.UserDTOs.CreateUserDTO",
         "IsRequired": true
       }
     ],
@@ -393,7 +393,7 @@
       },
       {
         "Name": "dto",
-        "Type": "Invoicer_API.DTOs.User.UpdateUserDTO",
+        "Type": "Invoicer_API.DTOs.UserDTOs.UpdateUserDTO",
         "IsRequired": true
       }
     ],
