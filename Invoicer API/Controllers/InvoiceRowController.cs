@@ -1,6 +1,6 @@
 ﻿using Invoicer_API.Data;
 using Invoicer_API.DTOs.InvoiceRowDTOs;
-using Invoicer_API.Services.InvoiceRowServices;
+using Invoicer_API.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -21,15 +21,15 @@ public class InvoiceRowController : ControllerBase
 
     }
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAll(string search)
+    public async Task<IActionResult> GetAll(InvoiceRowRequestDTO request)
     {
-        var invoiceRows = await _invoiceRow.GetAllInvoiceRowsAsync(search);
+        var invoiceRows = await _invoiceRow.GetAllAsync(request);
         return Ok(invoiceRows);
     }
     [HttpGet("[action]/{id:guid}")]
     public async Task<IActionResult> GetById([FromRoute] Guid id)
     {
-        var invoiceRow = await _invoiceRow.GetInvoiceRowByIdAsync(id);
+        var invoiceRow = await _invoiceRow.GetByIdAsync(id);
         if (invoiceRow == null) return NotFound($"Invoice Row with ID {id} not found.");
         return Ok(invoiceRow);
     }
@@ -41,7 +41,7 @@ public class InvoiceRowController : ControllerBase
         if(!invoiceExists) return BadRequest(new { error = "Invalid invoiceId: user not found." });
 
 
-        var invoicerow = await _invoiceRow.CreateInvoiceRowAsync(dto);
+        var invoicerow = await _invoiceRow.CreateAsync(dto);
             return Ok(invoicerow);
 
     }
@@ -49,7 +49,7 @@ public class InvoiceRowController : ControllerBase
     [HttpPut("[action]/{id:guid}")]
     public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateInvoiceRowDTO dto)
     {
-        var updatedRow = await _invoiceRow.UpdateInvoiceRowAsync(id, dto);
+        var updatedRow = await _invoiceRow.UpdateAsync(id, dto);
         if (updatedRow == null) return NotFound($"Invoice Row with ID {id} not found or update failed.");
         return Ok(updatedRow);
     }
@@ -57,8 +57,7 @@ public class InvoiceRowController : ControllerBase
     [HttpDelete("[action]/{id:guid}")]
     public async Task<IActionResult> Delete([FromRoute] Guid id)
     {
-        var deleted = await _invoiceRow.DeleteInvoiceRowAsync(id);
-        if (!deleted) return NotFound($"Invoice Row with ID {id} not found.");
+        await _invoiceRow.RemoveAsync(id);
         return Ok(new { message = "Invoice Row Successfully Deleted !!" });
 
     }

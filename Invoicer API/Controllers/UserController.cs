@@ -1,8 +1,9 @@
 ﻿
 using FluentValidation;
 using Invoicer_API.DTOs.UserDTOs;
-using Invoicer_API.DTOs.Validation;
-using Invoicer_API.Services.UserServices;
+using Invoicer_API.DTOs.Validation.UserValidations;
+using Invoicer_API.Services.Implementations;
+using Invoicer_API.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Invoicer_API.Controllers;
@@ -11,38 +12,34 @@ namespace Invoicer_API.Controllers;
 [ApiController]
 public class UserController : ControllerBase
 {
-    private readonly IUserService _service;
+    private readonly IUserService _userService;
 
     public UserController(IUserService userService)
     {
-        _service = userService;
+        _userService = userService;
     }
 
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAll([FromQuery] string? search)
+    public async Task<IActionResult> GetAll([FromQuery] UserRequestDTO request)
     {
-        var users = await _service.GetAllAsync(search);
+        var users = await _userService.GetAllAsync(request);
         return Ok(users);
     }
     
     [HttpGet("[action]")]
     public async Task<IActionResult> Get([FromQuery] string? search)
     {
-        var users = await _service.GetAsync(search);
+        var users = await _userService.GetAsync(search);
         return Ok(users);
     }
 
 
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("[action]/{id:guid}")]
     public async Task<IActionResult> GetById([FromRoute] Guid id)
     {
-        var user = await _service.GetByIdAsync(id);
-
-        if (user == null)
-        {
-            return NotFound($"User with ID {id} not found");
-        }
+        var user = await _userService.GetByIdAsync(id);
+        
 
         return Ok(user);
     }
@@ -70,8 +67,8 @@ public class UserController : ControllerBase
             return BadRequest(errors);
 
         }
-        var user = await _service.CreateAsync(dto);
-        return Created("User Successfully Created !!", user);
+        var user = await _userService.CreateAsync(dto);
+        return Created("User Successfully Created !", user);
     }
     [HttpPut("[action]/{id:guid}")]
     public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateUserDTO dto)
@@ -83,38 +80,50 @@ public class UserController : ControllerBase
                  .Select(e => $"{e.PropertyName}: {e.ErrorMessage}");
             return BadRequest(errors);
         }
-        var user = await _service.UpdateAsync(id, dto);
-        if (user == null)
+        var user = await _userService.UpdateAsync(id, dto);
+
+
+
+        return Ok(new { message = "User Successfully Updated !", user });
+    }
+    [HttpPatch("[action]/{id:guid}")]
+    public async Task<IActionResult> ChangePassword(Guid id, ChangePasswordDTO dto)
+    {
+        var validateResult = await new ChangePasswordValidator().ValidateAsync(dto);
+        if (!validateResult.IsValid)
         {
-            return NotFound($"User with ID {id} not found");
+            var errors = validateResult.Errors
+                 .Select(e => $"{e.PropertyName}: {e.ErrorMessage}");
+            return BadRequest(errors);
         }
+        await _userService.ChangePasswordAsync(id, dto);
 
-
-        return Ok("User Successfully Updated !!");
-
+        return Ok(new { message = "User Password Successfully Changed !" });
     }
 
     [HttpPatch("[action]/{id:guid}")]
     public async Task<IActionResult> SoltDelete(Guid id)
     {
-        await _service.SoftDeleteAsync(id);
-        return Ok(new { message = "User Successfully Soft-Deleted !!" });
+        
+        await _userService.SoftDeleteAsync(id);
+        return Ok(new { message = "User Successfully Soft-Deleted !" });
 
     }
+    
 
     [HttpPatch("[action]/{id:guid}")]
     public async Task<IActionResult> Recover(Guid id)
     {
-        await _service.RecoverAsync(id);
-        return Ok(new { message = "User Successfully Recovered !!" });
+        await _userService.RecoverAsync(id);
+        return Ok(new { message = "User Successfully Recovered !" });
 
     }
 
     [HttpDelete("[action]/{id:guid}")]
     public async Task<IActionResult> Delete([FromRoute] Guid id)
     {
-        await _service.DeleteAsync(id);
-        return Ok(new { message = "User Successfully Deleted !!" });
+        await _userService.RemoveAsync(id);
+        return Ok(new { message = "User Successfully Deleted !" });
     }
 
     

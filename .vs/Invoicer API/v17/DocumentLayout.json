@@ -1,23 +1,14 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Rasul_zq69\\Desktop\\Invoice API\\",
+  "WorkspaceRootPath": "C:\\Users\\LOQ\\Desktop\\Invoicer Api - Copy\\Invoice API\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{05D7F308-8D7F-4E2E-9105-FC3076528A0C}|Invoicer API\\Invoicer API.csproj|c:\\users\\rasul_zq69\\desktop\\invoice api\\invoicer api\\services\\invoicerowservices\\invoicerowservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{05D7F308-8D7F-4E2E-9105-FC3076528A0C}|Invoicer API\\Invoicer API.csproj|solutionrelative:invoicer api\\services\\invoicerowservices\\invoicerowservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{05D7F308-8D7F-4E2E-9105-FC3076528A0C}|Invoicer API\\Invoicer API.csproj|c:\\users\\loq\\desktop\\invoicer api - copy\\invoice api\\invoicer api\\services\\implementations\\customerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{05D7F308-8D7F-4E2E-9105-FC3076528A0C}|Invoicer API\\Invoicer API.csproj|solutionrelative:invoicer api\\services\\implementations\\customerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{05D7F308-8D7F-4E2E-9105-FC3076528A0C}|Invoicer API\\Invoicer API.csproj|c:\\users\\rasul_zq69\\desktop\\invoice api\\invoicer api\\services\\invoiceservices\\invoicesservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{05D7F308-8D7F-4E2E-9105-FC3076528A0C}|Invoicer API\\Invoicer API.csproj|solutionrelative:invoicer api\\services\\invoiceservices\\invoicesservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/InvoicesDB/True/SqlTable/dbo.InvoiceRows.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/InvoicesDB/True/SqlTable/dbo.Invoices.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/InvoicesDB/True/SqlTable/dbo.Users.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+      "AbsoluteMoniker": "D:0:0:{05D7F308-8D7F-4E2E-9105-FC3076528A0C}|Invoicer API\\Invoicer API.csproj|c:\\users\\loq\\desktop\\invoicer api - copy\\invoice api\\invoicer api\\services\\implementations\\invoiceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{05D7F308-8D7F-4E2E-9105-FC3076528A0C}|Invoicer API\\Invoicer API.csproj|solutionrelative:invoicer api\\services\\implementations\\invoiceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,7 +17,7 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 200,
+          "DockedWidth": 207,
           "SelectedChildIndex": 7,
           "Children": [
             {
@@ -56,55 +47,28 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "InvoicesService.cs",
-              "DocumentMoniker": "C:\\Users\\Rasul_zq69\\Desktop\\Invoice API\\Invoicer API\\Services\\InvoiceServices\\InvoicesService.cs",
-              "RelativeDocumentMoniker": "Invoicer API\\Services\\InvoiceServices\\InvoicesService.cs",
-              "ToolTip": "C:\\Users\\Rasul_zq69\\Desktop\\Invoice API\\Invoicer API\\Services\\InvoiceServices\\InvoicesService.cs",
-              "RelativeToolTip": "Invoicer API\\Services\\InvoiceServices\\InvoicesService.cs",
-              "ViewState": "AgIAAG0AAAAAAAAAAAAcwHkAAAAJAAAAAAAAAA==",
+              "Title": "InvoiceService.cs",
+              "DocumentMoniker": "C:\\Users\\LOQ\\Desktop\\Invoicer Api - Copy\\Invoice API\\Invoicer API\\Services\\Implementations\\InvoiceService.cs",
+              "RelativeDocumentMoniker": "Invoicer API\\Services\\Implementations\\InvoiceService.cs",
+              "ToolTip": "C:\\Users\\LOQ\\Desktop\\Invoicer Api - Copy\\Invoice API\\Invoicer API\\Services\\Implementations\\InvoiceService.cs",
+              "RelativeToolTip": "Invoicer API\\Services\\Implementations\\InvoiceService.cs",
+              "ViewState": "AgIAAKkAAAAAAAAAAAAuwLAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-26T06:52:43.129Z",
+              "WhenOpened": "2025-09-30T21:13:29.889Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "InvoiceRowService.cs",
-              "DocumentMoniker": "C:\\Users\\Rasul_zq69\\Desktop\\Invoice API\\Invoicer API\\Services\\InvoiceRowServices\\InvoiceRowService.cs",
-              "RelativeDocumentMoniker": "Invoicer API\\Services\\InvoiceRowServices\\InvoiceRowService.cs",
-              "ToolTip": "C:\\Users\\Rasul_zq69\\Desktop\\Invoice API\\Invoicer API\\Services\\InvoiceRowServices\\InvoiceRowService.cs",
-              "RelativeToolTip": "Invoicer API\\Services\\InvoiceRowServices\\InvoiceRowService.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAAAcwDUAAAApAAAAAAAAAA==",
+              "Title": "CustomerService.cs",
+              "DocumentMoniker": "C:\\Users\\LOQ\\Desktop\\Invoicer Api - Copy\\Invoice API\\Invoicer API\\Services\\Implementations\\CustomerService.cs",
+              "RelativeDocumentMoniker": "Invoicer API\\Services\\Implementations\\CustomerService.cs",
+              "ToolTip": "C:\\Users\\LOQ\\Desktop\\Invoicer Api - Copy\\Invoice API\\Invoicer API\\Services\\Implementations\\CustomerService.cs",
+              "RelativeToolTip": "Invoicer API\\Services\\Implementations\\CustomerService.cs",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAAAKgAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-26T06:52:35.4Z",
+              "WhenOpened": "2025-09-30T20:24:21.991Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "dbo.Users.sql",
-              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/InvoicesDB/True/SqlTable/dbo.Users.sql",
-              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/InvoicesDB/True/SqlTable/dbo.Users.sql",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
-              "WhenOpened": "2025-09-26T05:51:28.36Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "dbo.Invoices.sql",
-              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/InvoicesDB/True/SqlTable/dbo.Invoices.sql",
-              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/InvoicesDB/True/SqlTable/dbo.Invoices.sql",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
-              "WhenOpened": "2025-09-26T05:51:25.066Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "dbo.InvoiceRows.sql",
-              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/InvoicesDB/True/SqlTable/dbo.InvoiceRows.sql",
-              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/InvoicesDB/True/SqlTable/dbo.InvoiceRows.sql",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
-              "WhenOpened": "2025-09-26T06:50:43.447Z"
             }
           ]
         },

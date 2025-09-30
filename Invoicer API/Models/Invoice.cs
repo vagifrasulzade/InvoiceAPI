@@ -13,8 +13,8 @@ public class Invoice: BaseEntity
     public InvoiceStatus? Status { get; set; }
     public ICollection<InvoiceRow> Rows { get; set; } = new List<InvoiceRow>();  
 
-    public Guid UserId { get; set; }
-    public User User { get; set; }
+    public Guid CustomerId { get; set; }
+   public Customer? Customer { get; set; }
 
 
 }

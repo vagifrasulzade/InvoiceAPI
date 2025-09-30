@@ -1,0 +1,104 @@
+﻿using FluentValidation;
+using Invoicer_API.DTOs.CustomerDTOs;
+using Invoicer_API.DTOs.Validation.CustomerValidations;
+
+using Invoicer_API.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Invoicer_API.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class CustomerController : ControllerBase
+{
+    private readonly ICustomerService _customerService;
+
+    public CustomerController(ICustomerService customerService)
+    {
+        _customerService = customerService;
+    }
+
+    [HttpGet("[action]")]
+    public async Task<IActionResult> GetAll([FromQuery] CustomerRequestDTO request)
+    {
+        var users = await _customerService.GetAllAsync(request);
+        return Ok(users);
+    }
+
+    [HttpGet("[action]")]
+    public async Task<IActionResult> Get([FromQuery] string? search)
+    {
+        var users = await _customerService.GetAsync(search);
+        return Ok(users);
+    }
+
+    [HttpGet("[action]/{id:guid}")]
+    public async Task<IActionResult> GetById([FromRoute] Guid id)
+    {
+        var user = await _customerService.GetByIdAsync(id);
+
+
+        return Ok(user);
+    }
+
+    [HttpPost("[action]")]
+
+    public async Task<IActionResult> Create([FromBody] CreateCustomerDTO dto)
+    {
+        var validateResult = await new CreateCustomerValidator().ValidateAsync(dto);
+
+        if (!validateResult.IsValid)
+        {
+            var errors = validateResult.Errors
+                 .Select(e => $"{e.PropertyName}: {e.ErrorMessage}");
+            return BadRequest(errors);
+
+        }
+
+        var customer = await _customerService.CreateAsync(dto);
+        return Created("Customer Successfully Created !!", customer);
+    }
+
+    [HttpPut("[action]/{id:guid}")]
+    public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateCustomerDTO dto)
+    {
+        var validateResult = await new UpdateCustomerValidator().ValidateAsync(dto);
+        if (!validateResult.IsValid)
+        {
+            var errors = validateResult.Errors
+                 .Select(e => $"{e.PropertyName}: {e.ErrorMessage}");
+            return BadRequest(errors);
+        }
+        var user = await _customerService.UpdateAsync(id, dto);
+
+
+
+        return Ok(new { message = "Customer Successfully Updated !", user });
+    }
+    
+
+    [HttpPatch("[action]/{id:guid}")]
+    public async Task<IActionResult> SoltDelete(Guid id)
+    {
+
+        await _customerService.SoftDeleteAsync(id);
+        return Ok(new { message = "Customer Successfully Soft-Deleted !" });
+
+    }
+
+
+    [HttpPatch("[action]/{id:guid}")]
+    public async Task<IActionResult> Recover(Guid id)
+    {
+        await _customerService.RecoverAsync(id);
+        return Ok(new { message = "Customer Successfully Recovered !" });
+
+    }
+
+    [HttpDelete("[action]/{id:guid}")]
+    public async Task<IActionResult> Delete([FromRoute] Guid id)
+    {
+        await _customerService.RemoveAsync(id);
+        return Ok(new { message = "Customer Successfully Deleted !" });
+    }
+}

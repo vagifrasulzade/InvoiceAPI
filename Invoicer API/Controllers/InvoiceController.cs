@@ -1,7 +1,7 @@
 ﻿using Invoicer_API.Data;
 using Invoicer_API.DTOs.InvoiceDTOs;
 using Invoicer_API.DTOs.Pagination;
-using Invoicer_API.Services.InvoiceServices;
+using Invoicer_API.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,54 +21,43 @@ public class InvoiceController : ControllerBase
 
 
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAll(
-        [FromQuery] PaginationRequest request,
-        [FromQuery] InvoiceQueryFilter filter)
+    public async Task<IActionResult> GetAll([FromQuery] InvoiceRequestDTO request)
     {
-        if (!filter.UserId.HasValue) return BadRequest("UserId is required.");
-        
-
-        return Ok(await _invoicesService.GetAllAsync(
-            filter.UserId.Value,
-            request.Page,
-            request.PageSize,
-            filter.Search,
-            filter.Status,
-            filter.StartDate,
-            filter.EndDate,
-            filter.MinAmount,
-            filter.MaxAmount,
-            filter.SortBy,
-            filter.IsDescending,
-            filter.IncludeDeleted,
-            filter.IncludeRows
-            ));
+        var invoices = await _invoicesService.GetAllAsync(request);
+        return Ok(invoices);
 
     }
-    [HttpGet("{id:guid}")]
+    [HttpGet("[action]")]
+    public async Task<IActionResult> Get([FromQuery] DateTimeOffset? startDate, DateTimeOffset? endDate)
+    {
+        var invoices = await _invoicesService.GetAsync(startDate,endDate);
+        return Ok(invoices);
+    }
+    [HttpGet("[action]/{id:guid}")]
     public async Task<IActionResult> GetById([FromRoute] Guid id)
     {
         var invoice = await _invoicesService.GetByIdAsync(id);
         if (invoice == null) return NotFound($"Invoice with ID {id} not found");
-        
+
         return Ok(invoice);
     }
 
     [HttpPost("[action]")]
     public async Task<IActionResult> Create([FromBody] CreateInvoiceDTO dto)
     {
-        var userExists = await _db.Users.AnyAsync(u => u.Id == dto.UserId);
-        if (!userExists) return BadRequest(new { error = "Invalid userId: user not found." });
+        var customerExists = await _db.Customers.AnyAsync(c => c.Id == dto.CustomerId);
+        if (!customerExists) return BadRequest(new { error = "Invalid customerId: customer not found." });
+        
         var invoice = await _invoicesService.CreateAsync(dto);
         return Ok(invoice);
     }
 
     [HttpPut("[action]/{id:guid}")]
-    public async Task<IActionResult> Edit([FromRoute] Guid id, [FromBody] UpdateInvoiceDTO dto)
+    public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateInvoiceDTO dto)
     {
-        var invoice = await _invoicesService.EditAsync(id, dto);
+        var invoice = await _invoicesService.UpdateAsync(id, dto);
         if (invoice == null) return NotFound($"Invoice with ID {id} not found");
-        
+
         return Ok(new { message = "Invoice Successfully Edit!" });
 
     }
@@ -78,8 +67,8 @@ public class InvoiceController : ControllerBase
     {
         var invoice = await _invoicesService.ChangeStatusAsync(id, status);
         if (invoice == null) return NotFound($"Invoice with ID {id} not found");
-        
-        return Ok(new {message = "Invoice Successfully Change Status!"});
+
+        return Ok(new { message = "Invoice Successfully Change Status!" });
     }
     [HttpPatch("[action]/{id:guid}")]
     public async Task<IActionResult> SoftDelete([FromRoute] Guid id)
@@ -87,21 +76,20 @@ public class InvoiceController : ControllerBase
         await _invoicesService.SoftDeleteAsync(id);
         return Ok(new { message = "Invoice Successfully Soft-Deleted !!" });
     }
-    //[HttpPatch("[action]/{id:guid}")]
-    //public async Task<IActionResult> Recover([FromRoute] Guid id)
-    //{
+    [HttpPatch("[action]/{id:guid}")]
+    public async Task<IActionResult> Recover([FromRoute] Guid id)
+    {
 
 
-    //    await _invoicesService.RecoverAsync(id);
-    //    return Ok(new { message = "Invoice Successfully Recovered !!" });
+        await _invoicesService.RecoverAsync(id);
+        return Ok(new { message = "Invoice Successfully Recovered !!" });
 
-    //}
+    }
 
     [HttpDelete("[action]/{id:guid}")]
     public async Task<IActionResult> Delete([FromRoute] Guid id)
     {
-        var delete = await _invoicesService.HardDeleteAsync(id);
-        if (!delete) return NotFound($"Invoice with ID {id} not found");
+        await _invoicesService.RemoveAsync(id);
         return Ok(new { message = "Invoice Successfully Deleted !!" });
     }
 

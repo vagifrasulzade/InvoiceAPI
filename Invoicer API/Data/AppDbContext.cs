@@ -17,5 +17,8 @@ public class AppDbContext: DbContext
     public DbSet<InvoiceRow> InvoiceRows 
                      => Set<InvoiceRow>();
 
+    public DbSet<Customer> Customers
+                     => Set<Customer>();
+
 
 }
