@@ -2,6 +2,8 @@
 using Invoicer_API.DTOs.InvoiceDTOs;
 using Invoicer_API.DTOs.Pagination;
 using Invoicer_API.Services.Interfaces;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,6 +11,8 @@ namespace Invoicer_API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+
 public class InvoiceController : ControllerBase
 {
     private readonly IInvoicesService _invoicesService;
@@ -47,8 +51,14 @@ public class InvoiceController : ControllerBase
     {
         var customerExists = await _db.Customers.AnyAsync(c => c.Id == dto.CustomerId);
         if (!customerExists) return BadRequest(new { error = "Invalid customerId: customer not found." });
-        
-        var invoice = await _invoicesService.CreateAsync(dto);
+
+        var userIdClaim = User.FindFirst("sub") ?? User.FindFirst("id");
+        if (userIdClaim == null || !Guid.TryParse(userIdClaim.Value, out var userId))
+        {
+            return Unauthorized("Invalid user token");
+        }
+
+        var invoice = await _invoicesService.CreateAsync(dto,userId);
         return Ok(invoice);
     }
 

@@ -12,15 +12,15 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Invoicer_API.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250929154459_CustomerTable")]
-    partial class CustomerTable
+    [Migration("20251002171609_UserIdCreate")]
+    partial class UserIdCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.19")
+                .HasAnnotation("ProductVersion", "8.0.20")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -54,7 +54,12 @@ namespace Invoicer_API.Migrations
                     b.Property<DateTimeOffset?>("UpdatedAt")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Customers");
                 });
@@ -95,9 +100,14 @@ namespace Invoicer_API.Migrations
                     b.Property<DateTimeOffset?>("UpdatedAt")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CustomerId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Invoices");
                 });
@@ -136,9 +146,14 @@ namespace Invoicer_API.Migrations
                     b.Property<DateTimeOffset?>("UpdatedAt")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("InvoiceId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("InvoiceRows");
                 });
@@ -188,6 +203,17 @@ namespace Invoicer_API.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Invoicer_API.Models.Customer", b =>
+                {
+                    b.HasOne("Invoicer_API.Models.User", "User")
+                        .WithMany("Customers")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Invoicer_API.Models.Invoice", b =>
                 {
                     b.HasOne("Invoicer_API.Models.Customer", "Customer")
@@ -196,7 +222,15 @@ namespace Invoicer_API.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Invoicer_API.Models.User", "User")
+                        .WithMany("Invoices")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Customer");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Invoicer_API.Models.InvoiceRow", b =>
@@ -207,7 +241,15 @@ namespace Invoicer_API.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Invoicer_API.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Invoice");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Invoicer_API.Models.Customer", b =>
@@ -218,6 +260,13 @@ namespace Invoicer_API.Migrations
             modelBuilder.Entity("Invoicer_API.Models.Invoice", b =>
                 {
                     b.Navigation("Rows");
+                });
+
+            modelBuilder.Entity("Invoicer_API.Models.User", b =>
+                {
+                    b.Navigation("Customers");
+
+                    b.Navigation("Invoices");
                 });
 #pragma warning restore 612, 618
         }

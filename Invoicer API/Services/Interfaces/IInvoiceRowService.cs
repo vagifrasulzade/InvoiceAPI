@@ -10,7 +10,7 @@ public interface IInvoiceRowService
     Task<InvoiceRowDTO?> GetAsync(string? search, decimal? minSum, decimal? maxSum);
 
     Task<InvoiceRowDTO?> GetByIdAsync(Guid id);
-    Task<InvoiceRowDTO> CreateAsync(CreateInvoiceRowDTO dto);
+    Task<InvoiceRowDTO> CreateAsync(CreateInvoiceRowDTO dto, Guid userId);
     Task<InvoiceRowDTO?> UpdateAsync(Guid id, UpdateInvoiceRowDTO dto);
     Task SoftDeleteAsync(Guid id);
 

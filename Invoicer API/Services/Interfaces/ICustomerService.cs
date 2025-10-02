@@ -12,7 +12,7 @@ public interface ICustomerService
     Task<CustomerDTO?> GetByIdAsync(Guid id);
 
     
-    Task<CustomerDTO> CreateAsync(CreateCustomerDTO dto);
+    Task<CustomerDTO> CreateAsync(CreateCustomerDTO dto, Guid userId);
 
     Task<CustomerDTO?> UpdateAsync(Guid id, UpdateCustomerDTO dto);
 

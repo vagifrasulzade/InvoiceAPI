@@ -2,6 +2,7 @@
 using Invoicer_API.Data;
 using Invoicer_API.DTOs.InvoiceRowDTOs;
 using Invoicer_API.DTOs.Pagination;
+using Invoicer_API.MapperProfiles;
 using Invoicer_API.Models;
 using Invoicer_API.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -95,7 +96,7 @@ public class InvoiceRowService : IInvoiceRowService
 
 
     }
-    public async Task<InvoiceRowDTO?> CreateAsync(CreateInvoiceRowDTO dto)
+    public async Task<InvoiceRowDTO?> CreateAsync(CreateInvoiceRowDTO dto, Guid userId)
     {
         if (dto.InvoiceId == Guid.Empty)
             throw new ArgumentException("InvoiceId is required");
@@ -103,6 +104,8 @@ public class InvoiceRowService : IInvoiceRowService
         if(dto is null) throw new ArgumentNullException(nameof(dto));
 
         var row = _mapper.Map<InvoiceRow>(dto);
+        row.UserId = userId;
+
         row.CreatedAt = DateTimeOffset.UtcNow;
         row.Sum = row.Amount * row.Quantity; 
 

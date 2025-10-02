@@ -15,7 +15,7 @@ public interface IInvoicesService
 
     Task< InvoiceDTO? > GetByIdAsync(Guid id);
 
-    Task< InvoiceDTO? >CreateAsync(CreateInvoiceDTO dto);
+    Task< InvoiceDTO? >CreateAsync(CreateInvoiceDTO dto, Guid userId);
     Task< InvoiceDTO? >UpdateAsync(Guid id, UpdateInvoiceDTO dto );
     Task< InvoiceDTO? > ChangeStatusAsync(Guid id, InvoiceStatus status);
    

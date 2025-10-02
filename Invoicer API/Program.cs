@@ -1,5 +1,6 @@
-using FluentValidation;
+﻿using FluentValidation;
 using FluentValidation.AspNetCore;
+using Invoicer_API;
 using Invoicer_API.Data;
 using Invoicer_API.DTOs.CustomerDTOs;
 using Invoicer_API.DTOs.InvoiceDTOs;
@@ -31,14 +32,14 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IInvoicesService, InvoiceService>();
 builder.Services.AddScoped<IInvoiceRowService, InvoiceRowService>();
-builder.Services.AddScoped<ICustomerService,CustomerService>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
 
 builder.Services.AddAutoMapper(
     opt =>
     {
         opt.AddProfile<UserMP>();
         opt.AddProfile<InvoiceMP>();
-        opt.AddProfile<InvoiceRowMP>(); 
+        opt.AddProfile<InvoiceRowMP>();
         opt.AddProfile<CustomerMP>();
     }, typeof(UserMP));
 
@@ -49,9 +50,18 @@ builder.Services.AddDbContext<AppDbContext>(opt =>
 
 builder.Services.AddFluentValidationAutoValidation();
 
+// JWT Authentication əvəzinə
+builder.Services.AddJwtAuthentication(builder.Configuration);
+
+// və ya sadəcə Swagger üçün
+builder.Services.AddSwagger();
+
+
 // User
 builder.Services.AddScoped<IValidator<CreateUserDTO>, CreateUserValidator>();
 builder.Services.AddScoped<IValidator<UpdateUserDTO>, UpdateUserValidator>();
+builder.Services.AddScoped<IValidator<LoginUserDTO>, LoginUserValidator>();
+
 
 //Invoices
 builder.Services.AddScoped<IValidator<CreateInvoiceDTO>, CreateInvoiceValidator>();
@@ -83,6 +93,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

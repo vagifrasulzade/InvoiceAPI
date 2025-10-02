@@ -11,7 +11,9 @@ public class User: BaseEntity
     public string? Address { get; set; } = string.Empty;
     public string? PhoneNumber { get; set; } = string.Empty;
 
-    //public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();
+    public ICollection<Customer> Customers { get; set; } = new List<Customer>();
+    public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();
+
 
 
 }

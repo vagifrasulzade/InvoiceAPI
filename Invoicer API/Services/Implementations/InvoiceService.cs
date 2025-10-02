@@ -32,7 +32,7 @@ public class InvoiceService : IInvoicesService
         return _mapper.Map<InvoiceDTO>(invoice);
     }
 
-    public async Task<InvoiceDTO?> CreateAsync(CreateInvoiceDTO dto)
+    public async Task<InvoiceDTO?> CreateAsync(CreateInvoiceDTO dto, Guid userId)
     {
         if (dto.CustomerId == Guid.Empty)
             throw new ArgumentException("CustomerId is required");
@@ -40,6 +40,7 @@ public class InvoiceService : IInvoicesService
         if (dto is null) throw new ArgumentNullException(nameof(dto));
 
         var invoice = _mapper.Map<Invoice>(dto);
+        invoice.UserId = userId;
 
         invoice.CreatedAt = DateTimeOffset.UtcNow;
 

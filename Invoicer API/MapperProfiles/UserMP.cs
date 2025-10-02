@@ -12,7 +12,9 @@ public class UserMP : Profile
         CreateMap<CreateUserDTO, User>()
             .ForMember(dest => dest.Id, opt => opt.MapFrom(src => Guid.NewGuid()))
             .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => DateTimeOffset.UtcNow))
-            .ForMember(dest => dest.IsDeleted, opt => opt.MapFrom(src => false));
+            .ForMember(dest => dest.IsDeleted, opt => opt.MapFrom(src => false))
+            .ForMember(dest => dest.Customers, opt => opt.MapFrom(src => new List<Customer>()))
+            .ForMember(dest => dest.Invoices, opt => opt.MapFrom(src => new List<Invoice>()));
         
         CreateMap<UpdateUserDTO, User>()
             .ForAllMembers(opt =>

@@ -11,11 +11,14 @@ public class Invoice: BaseEntity
     public string? Comment { get; set; } = string.Empty;
 
     public InvoiceStatus? Status { get; set; }
-    public ICollection<InvoiceRow> Rows { get; set; } = new List<InvoiceRow>();  
+
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
 
     public Guid CustomerId { get; set; }
-   public Customer? Customer { get; set; }
+    public Customer Customer { get; set; } = null!;
 
+    public ICollection<InvoiceRow> Rows { get; set; } = new List<InvoiceRow>();
 
 }
 

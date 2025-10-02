@@ -3,6 +3,7 @@ using Azure.Core;
 using Invoicer_API.Data;
 using Invoicer_API.DTOs.CustomerDTOs;
 using Invoicer_API.DTOs.Pagination;
+using Invoicer_API.MapperProfiles;
 using Invoicer_API.Models;
 using Invoicer_API.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -18,7 +19,7 @@ public class CustomerService : ICustomerService
         _db = db;
         _mapper = mapper;
     }
-    public async Task<CustomerDTO> CreateAsync(CreateCustomerDTO dto)
+    public async Task<CustomerDTO> CreateAsync(CreateCustomerDTO dto, Guid userId)
     {
         if (dto is null)
             throw new ArgumentNullException(nameof(dto));
@@ -34,6 +35,7 @@ public class CustomerService : ICustomerService
             case false:
                 {
                     var customer = _mapper.Map<Customer>(dto);
+                    customer.UserId = userId;
                     customer.CreatedAt = DateTimeOffset.UtcNow;
 
                     await _db.Customers.AddAsync(customer);

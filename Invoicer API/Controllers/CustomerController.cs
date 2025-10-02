@@ -1,14 +1,17 @@
 ﻿using FluentValidation;
 using Invoicer_API.DTOs.CustomerDTOs;
 using Invoicer_API.DTOs.Validation.CustomerValidations;
-
 using Invoicer_API.Services.Interfaces;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Invoicer_API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+
 public class CustomerController : ControllerBase
 {
     private readonly ICustomerService _customerService;
@@ -42,7 +45,6 @@ public class CustomerController : ControllerBase
     }
 
     [HttpPost("[action]")]
-
     public async Task<IActionResult> Create([FromBody] CreateCustomerDTO dto)
     {
         var validateResult = await new CreateCustomerValidator().ValidateAsync(dto);
@@ -52,10 +54,15 @@ public class CustomerController : ControllerBase
             var errors = validateResult.Errors
                  .Select(e => $"{e.PropertyName}: {e.ErrorMessage}");
             return BadRequest(errors);
-
         }
 
-        var customer = await _customerService.CreateAsync(dto);
+        var userIdClaim = User.FindFirst("sub") ?? User.FindFirst("id");
+        if (userIdClaim == null || !Guid.TryParse(userIdClaim.Value, out var userId))
+        {
+            return Unauthorized("Invalid user token");
+        }
+
+        var customer = await _customerService.CreateAsync(dto, userId);
         return Created("Customer Successfully Created !!", customer);
     }
 
