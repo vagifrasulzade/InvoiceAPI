@@ -40,7 +40,6 @@ public class InvoiceService : IInvoicesService
         if (dto is null) throw new ArgumentNullException(nameof(dto));
 
         var invoice = _mapper.Map<Invoice>(dto);
-        invoice.UserId = userId;
 
         invoice.CreatedAt = DateTimeOffset.UtcNow;
 

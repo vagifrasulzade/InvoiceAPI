@@ -4582,11 +4582,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\LOQ\\Desktop\\Invoicer Api\\Invoice API\\Invoicer API\\Invoicer API.csproj",
+      "projectUniqueName": "C:\\Users\\LOQ\\Desktop\\Invoicer Api - Copy\\Invoicer API\\Invoicer API.csproj",
       "projectName": "Invoicer API",
-      "projectPath": "C:\\Users\\LOQ\\Desktop\\Invoicer Api\\Invoice API\\Invoicer API\\Invoicer API.csproj",
+      "projectPath": "C:\\Users\\LOQ\\Desktop\\Invoicer Api - Copy\\Invoicer API\\Invoicer API.csproj",
       "packagesPath": "C:\\Users\\LOQ\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\LOQ\\Desktop\\Invoicer Api\\Invoice API\\Invoicer API\\obj\\",
+      "outputPath": "C:\\Users\\LOQ\\Desktop\\Invoicer Api - Copy\\Invoicer API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -5,6 +5,7 @@ using Invoicer_API.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace Invoicer_API.Controllers;
 
@@ -24,24 +25,24 @@ public class CustomerController : ControllerBase
     [HttpGet("[action]")]
     public async Task<IActionResult> GetAll([FromQuery] CustomerRequestDTO request)
     {
-        var users = await _customerService.GetAllAsync(request);
-        return Ok(users);
+        var customers = await _customerService.GetAllAsync(request);
+        return Ok(customers);
     }
 
     [HttpGet("[action]")]
     public async Task<IActionResult> Get([FromQuery] string? search)
     {
-        var users = await _customerService.GetAsync(search);
-        return Ok(users);
+        var customers = await _customerService.GetAsync(search);
+        return Ok(customers);
     }
 
     [HttpGet("[action]/{id:guid}")]
     public async Task<IActionResult> GetById([FromRoute] Guid id)
     {
-        var user = await _customerService.GetByIdAsync(id);
+        var customers = await _customerService.GetByIdAsync(id);
 
 
-        return Ok(user);
+        return Ok(customers);
     }
 
     [HttpPost("[action]")]
@@ -56,11 +57,16 @@ public class CustomerController : ControllerBase
             return BadRequest(errors);
         }
 
-        var userIdClaim = User.FindFirst("sub") ?? User.FindFirst("id");
-        if (userIdClaim == null || !Guid.TryParse(userIdClaim.Value, out var userId))
-        {
-            return Unauthorized("Invalid user token");
-        }
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)
+                        ?? User.FindFirst("sub")
+                        ?? User.FindFirst("id");
+
+        if (userIdClaim == null) return Unauthorized("User ID claim not found in token");
+        
+
+        if (!Guid.TryParse(userIdClaim.Value, out var userId))
+            return Unauthorized($"Invalid user ID format in token: {userIdClaim.Value}");
+        
 
         var customer = await _customerService.CreateAsync(dto, userId);
         return Created("Customer Successfully Created !!", customer);
@@ -76,11 +82,11 @@ public class CustomerController : ControllerBase
                  .Select(e => $"{e.PropertyName}: {e.ErrorMessage}");
             return BadRequest(errors);
         }
-        var user = await _customerService.UpdateAsync(id, dto);
+        var customer = await _customerService.UpdateAsync(id, dto);
 
 
 
-        return Ok(new { message = "Customer Successfully Updated !", user });
+        return Ok(new { message = "Customer Successfully Updated !", customer });
     }
     
 

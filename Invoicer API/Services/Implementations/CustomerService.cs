@@ -35,7 +35,6 @@ public class CustomerService : ICustomerService
             case false:
                 {
                     var customer = _mapper.Map<Customer>(dto);
-                    customer.UserId = userId;
                     customer.CreatedAt = DateTimeOffset.UtcNow;
 
                     await _db.Customers.AddAsync(customer);
@@ -108,7 +107,7 @@ public class CustomerService : ICustomerService
 
     public async Task RecoverAsync(Guid id)
     {
-        var customer = await CheckCustomerIdAsync(id);
+        var customer = await CheckCustomerIdAsync(id,includeDeleted:true);
         if(customer.IsDeleted != true)
             throw new InvalidOperationException("The Customer had not been Soft Deleted !");
         customer.IsDeleted = false;
@@ -126,7 +125,7 @@ public class CustomerService : ICustomerService
 
     public async Task SoftDeleteAsync(Guid id)
     {
-        var customer = await CheckCustomerIdAsync(id);
+        var customer = await CheckCustomerIdAsync(id,includeDeleted:false);
         if(customer.IsDeleted == true)
             throw new InvalidOperationException("The Customer had already been Soft Deleted !");
         customer.IsDeleted = true;

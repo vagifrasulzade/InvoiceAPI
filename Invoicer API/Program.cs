@@ -24,7 +24,7 @@ builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
-    }); // Configure JSON options for controllers
+    });
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -50,10 +50,7 @@ builder.Services.AddDbContext<AppDbContext>(opt =>
 
 builder.Services.AddFluentValidationAutoValidation();
 
-// JWT Authentication əvəzinə
 builder.Services.AddJwtAuthentication(builder.Configuration);
-
-// və ya sadəcə Swagger üçün
 builder.Services.AddSwagger();
 
 
@@ -74,7 +71,7 @@ builder.Services.AddScoped<IValidator<UpdateInvoiceRowDTO>, UpdateInvoiceRowVali
 builder.Services.AddScoped<IValidator<CreateCustomerDTO>, CreateCustomerValidator>();
 builder.Services.AddScoped<IValidator<UpdateCustomerDTO>, UpdateCustomerValidator>();
 
-// These are for minimal APIs and HTTP endpoints
+// JSON options
 builder.Services.Configure<JsonOptions>(options =>
 {
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
@@ -95,7 +92,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseAuthentication();
-
 app.UseAuthorization();
 
 app.MapControllers();

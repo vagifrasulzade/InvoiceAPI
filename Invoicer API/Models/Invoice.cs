@@ -12,9 +12,6 @@ public class Invoice: BaseEntity
 
     public InvoiceStatus? Status { get; set; }
 
-    public Guid UserId { get; set; }
-    public User User { get; set; } = null!;
-
     public Guid CustomerId { get; set; }
     public Customer Customer { get; set; } = null!;
 

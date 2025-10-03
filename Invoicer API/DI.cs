@@ -1,4 +1,5 @@
-﻿using Invoicer_API.Auth;
+﻿
+using Invoicer_API.Auth;
 using Invoicer_API.Data;
 using Invoicer_API.Services.Implementations;
 using Invoicer_API.Services.Interfaces;
@@ -35,7 +36,7 @@ public static class DI
                     In = ParameterLocation.Header,
                     Description = "JWT Authorization header using the Bearer scheme. \r\n\r\n Enter 'Bearer' [space] and then your token in the text input below.\r\n\r\nExample: \"Bearer 1safsfsdfdfd\"",
                 });
-                
+
                 setup.AddSecurityRequirement(new OpenApiSecurityRequirement
                 {
                     {
@@ -58,13 +59,13 @@ public static class DI
     {
         // JWT Configuration
         services.Configure<JwtConfig>(configuration.GetSection("JWT"));
-        
+
         // Token Service
         services.AddScoped<ITokenService, TokenService>();
 
         // JWT Authentication
         var jwtSettings = configuration.GetSection("JWT").Get<JwtConfig>();
-        
+
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
             {

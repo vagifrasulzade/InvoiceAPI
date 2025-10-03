@@ -9,14 +9,13 @@ public class InvoiceRowMP : Profile
     public InvoiceRowMP()
     {
         CreateMap<InvoiceRow, InvoiceRowDTO>();
-        
+
         CreateMap<CreateInvoiceRowDTO, InvoiceRow>()
-            .ForMember(dest => dest.Id, opt => opt.MapFrom(src => Guid.NewGuid()))
-            .ForMember(dest => dest.InvoiceId, opt => opt.MapFrom(src => src.InvoiceId))
-            .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => DateTimeOffset.UtcNow))
-            .ForMember(dest => dest.IsDeleted, opt => opt.MapFrom(src => false))
-            .ForMember(dest => dest.Invoice, opt => opt.Ignore())
-            .ForMember(dest => dest.User, opt => opt.Ignore()); // Navigation property ignore
+              .ForMember(dest => dest.Id, opt => opt.MapFrom(src => Guid.NewGuid()))
+              .ForMember(dest => dest.InvoiceId, opt => opt.MapFrom(src => src.InvoiceId))
+              .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => DateTimeOffset.UtcNow))
+              .ForMember(dest => dest.IsDeleted, opt => opt.MapFrom(src => false))
+              .ForMember(dest => dest.Invoice, opt => opt.Ignore());
 
         CreateMap<UpdateInvoiceRowDTO, InvoiceRow>()
             .ForAllMembers(opt =>

@@ -60,7 +60,7 @@ public class InvoiceRowService : IInvoiceRowService
     public async Task<InvoiceRowDTO?> GetByIdAsync(Guid id)
     {
 
-        var row = await CheckInvoiceRowIdAsync(id);
+        var row = await CheckInvoiceRowIdAsync(id, includeRow: true);
         return _mapper.Map<InvoiceRowDTO>(row);
     }
 
@@ -104,7 +104,6 @@ public class InvoiceRowService : IInvoiceRowService
         if(dto is null) throw new ArgumentNullException(nameof(dto));
 
         var row = _mapper.Map<InvoiceRow>(dto);
-        row.UserId = userId;
 
         row.CreatedAt = DateTimeOffset.UtcNow;
         row.Sum = row.Amount * row.Quantity; 
@@ -170,11 +169,18 @@ public class InvoiceRowService : IInvoiceRowService
 
     }
 
-   private async Task<InvoiceRow> CheckInvoiceRowIdAsync(Guid id , bool includeDeleted = false)
+   private async Task<InvoiceRow> CheckInvoiceRowIdAsync(Guid id , bool includeDeleted = false, bool includeRow = false)
    {
-        var row = await _db.InvoiceRows.FirstOrDefaultAsync(r => r.Id == id);
-        if(row is null || (!includeDeleted && row.IsDeleted.GetValueOrDefault()))
+        var query = _db.InvoiceRows.AsQueryable();
+        if (includeRow) query = query.Include(r => r.Invoice);
+
+        if (!includeDeleted)  query = query.Where(r => r.IsDeleted != true);
+
+        var row = await query.FirstOrDefaultAsync(r => r.Id == id);
+
+        if (row is null || (!includeDeleted && row.IsDeleted.GetValueOrDefault()))
             throw new KeyNotFoundException($"Invoice Row with id {id} not found!");
+
         return row;
-    }
+   }
 }

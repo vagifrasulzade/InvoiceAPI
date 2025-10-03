@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Invoicer API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a3d9833ea59a2a4636ae2c2b48d31af479734f4d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f9f106bc66e81c685d06c722c7421a3e986155b7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Invoicer API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Invoicer API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

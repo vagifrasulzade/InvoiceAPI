@@ -407,6 +407,38 @@
   },
   {
     "ContainingType": "Invoicer_API.Controllers.InvoiceRowController",
+    "Method": "Recover",
+    "RelativePath": "api/InvoiceRow/Recover/{id}",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Invoicer_API.Controllers.InvoiceRowController",
+    "Method": "SoltDelete",
+    "RelativePath": "api/InvoiceRow/SoltDelete/{id}",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Invoicer_API.Controllers.InvoiceRowController",
     "Method": "Update",
     "RelativePath": "api/InvoiceRow/Update/{id}",
     "HttpMethod": "PUT",

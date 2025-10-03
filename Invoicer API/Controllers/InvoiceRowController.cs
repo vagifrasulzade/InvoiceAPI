@@ -1,4 +1,8 @@
 ﻿using Invoicer_API.DTOs.InvoiceRowDTOs;
+using Invoicer_API.DTOs.Validation.InvoiceRowValidations;
+using Invoicer_API.MapperProfiles;
+using Invoicer_API.Models;
+using Invoicer_API.Services.Implementations;
 using Invoicer_API.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -19,15 +23,7 @@ public class InvoiceRowController : ControllerBase
         _invoiceRowService = invoiceRowService;
     }
 
-    private Guid GetCurrentUserId()
-    {
-        var userIdClaim = User.FindFirst("sub") ?? User.FindFirst(ClaimTypes.NameIdentifier);
-        if (userIdClaim == null || !Guid.TryParse(userIdClaim.Value, out var userId))
-        {
-            throw new UnauthorizedAccessException("User ID not found in token");
-        }
-        return userId;
-    }
+   
 
     [HttpGet("[action]")]
     public async Task<IActionResult> GetAll([FromQuery] InvoiceRowRequestDTO request)
@@ -48,23 +44,63 @@ public class InvoiceRowController : ControllerBase
     [HttpPost("[action]")]
     public async Task<IActionResult> Create([FromBody] CreateInvoiceRowDTO dto)
     {
-        var userId = GetCurrentUserId();
-        var invoiceRow = await _invoiceRowService.CreateAsync(dto, userId);
-        return Created($"/api/InvoiceRow/GetById/{invoiceRow.Id}", new { 
-            message = "Invoice Row Successfully Created!", 
-            data = invoiceRow 
-        });
+        var validateResult = await new CreateInvoiceRowValidator().ValidateAsync(dto);
+        if (!validateResult.IsValid)
+        {
+            var errors = validateResult.Errors
+                 .Select(e => $"{e.PropertyName}: {e.ErrorMessage}");
+            return BadRequest(errors);
+        }
+
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)
+                        ?? User.FindFirst("sub")
+                        ?? User.FindFirst("id");
+
+        if (userIdClaim == null) return Unauthorized("User ID claim not found in token");
+
+
+        if (!Guid.TryParse(userIdClaim.Value, out var userId))
+            return Unauthorized($"Invalid user ID format in token: {userIdClaim.Value}");
+
+        var invoiceRow = await _invoiceRowService.CreateAsync(dto,userId);
+        return Created("Invoice Row Successfully Created !!", invoiceRow);
+
+
     }
 
     [HttpPut("[action]/{id:guid}")]
     public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateInvoiceRowDTO dto)
     {
-        var updatedRow = await _invoiceRowService.UpdateAsync(id, dto);
-        return Ok(new { 
-            message = "Invoice Row Successfully Updated!", 
-            data = updatedRow 
-        });
+        var validateResult = await new UpdateInvoiceRowValidator().ValidateAsync(dto);
+        if (!validateResult.IsValid)
+        {
+            var errors = validateResult.Errors
+                 .Select(e => $"{e.PropertyName}: {e.ErrorMessage}");
+            return BadRequest(errors);
+        }
+        var invoiceRow = await _invoiceRowService.UpdateAsync(id, dto);
+        return Ok(new { message = "Invoice Row Successfully Updated !", invoiceRow });
+
     }
+
+    [HttpPatch("[action]/{id:guid}")]
+    public async Task<IActionResult> SoltDelete(Guid id)
+    {
+
+        await _invoiceRowService.SoftDeleteAsync(id);
+        return Ok(new { message = "Invoice Row Successfully Soft-Deleted !" });
+
+    }
+
+
+    [HttpPatch("[action]/{id:guid}")]
+    public async Task<IActionResult> Recover(Guid id)
+    {
+        await _invoiceRowService.RecoverAsync(id);
+        return Ok(new { message = "Invoice Row Successfully Recovered !" });
+
+    }
+
 
     [HttpDelete("[action]/{id:guid}")]
     public async Task<IActionResult> Delete([FromRoute] Guid id)

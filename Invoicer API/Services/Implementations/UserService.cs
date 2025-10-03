@@ -176,7 +176,7 @@ public class UserService : IUserService
 
     //public async Task RecoverAsync(Guid id)
     //{
-    //    var user = await CheckUserIdAsync(id);
+    //    var user = await CheckUserIdAsync(id,includeDeleted: false);
     //    if (user.IsDeleted != true)
     //        throw new InvalidOperationException("The User had not been Soft Deleted!");
 
@@ -188,8 +188,8 @@ public class UserService : IUserService
 
     //public async Task SoftDeleteAsync(Guid id)
     //{
-    //    var user = await CheckUserIdAsync(id);
-       
+    //    var user = await CheckUserIdAsync(id,includeDeleted: true);
+
 
     //    if (user.IsDeleted == true)
     //        throw new InvalidOperationException("The User had already been Soft Deleted !");

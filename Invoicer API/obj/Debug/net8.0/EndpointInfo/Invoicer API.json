@@ -673,6 +673,52 @@
         }
       }
     },
+    "/api/InvoiceRow/SoltDelete/{id}": {
+      "patch": {
+        "tags": [
+          "InvoiceRow"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/InvoiceRow/Recover/{id}": {
+      "patch": {
+        "tags": [
+          "InvoiceRow"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/InvoiceRow/Delete/{id}": {
       "delete": {
         "tags": [
