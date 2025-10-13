@@ -60,17 +60,17 @@ public class UserController : ControllerBase
     //    }
     //    return Ok(new { emailExists = exists });
     //}
-    [HttpGet("[action]/{id:guid}")]
-    public async Task<IActionResult> GetUserInvoiceRows([FromRoute] Guid id)
-    {
-        var invoiceRows = await _userService.GetUserInvoiceRowsAsync(id);
-        return Ok(new
-        {
-            message = "User invoice rows retrieved successfully!",
-            data = invoiceRows,
-            count = invoiceRows.Count
-        });
-    }
+    //[HttpGet("[action]/{id:guid}")]
+    //public async Task<IActionResult> GetUserInvoiceRows([FromRoute] Guid id)
+    //{
+    //    var invoiceRows = await _userService.GetUserInvoiceRowsAsync(id);
+    //    return Ok(new
+    //    {
+    //        message = "User invoice rows retrieved successfully!",
+    //        data = invoiceRows,
+    //        count = invoiceRows.Count
+    //    });
+    //}
 
     [HttpPost("[action]")]
     [AllowAnonymous]

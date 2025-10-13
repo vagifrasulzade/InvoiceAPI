@@ -22,23 +22,23 @@ public class UserService : IUserService
         _mapper = mapper;
         _tokenService = tokenService;
     }
-    public async Task<List<InvoiceRowDTO>> GetUserInvoiceRowsAsync(Guid userId)
-    {
-        var user = await _db.Users
-            .Include(u => u.Invoices)
-                .ThenInclude(i => i.Rows)
-            .FirstOrDefaultAsync(u => u.Id == userId && u.IsDeleted != true);
+    //public async Task<List<InvoiceRowDTO>> GetUserInvoiceRowsAsync(Guid userId)
+    //{
+    //    var user = await _db.Users
+    //        .Include(u => u.Invoices)
+    //            .ThenInclude(i => i.Rows)
+    //        .FirstOrDefaultAsync(u => u.Id == userId && u.IsDeleted != true);
 
-        if (user == null)
-            throw new NullReferenceException($"User with id {userId} not found!");
+    //    if (user == null)
+    //        throw new NullReferenceException($"User with id {userId} not found!");
 
-        var userInvoiceRows = user.Invoices
-            .SelectMany(i => i.Rows)
-            .Where(r => r.IsDeleted != true)
-            .ToList();
+    //    var userInvoiceRows = user.Invoices
+    //        .SelectMany(i => i.Rows)
+    //        .Where(r => r.IsDeleted != true)
+    //        .ToList();
 
-        return userInvoiceRows.Select(row => _mapper.Map<InvoiceRowDTO>(row)).ToList();
-    }
+    //    return userInvoiceRows.Select(row => _mapper.Map<InvoiceRowDTO>(row)).ToList();
+    //}
 
     public async Task<UserDTO?> RegisterAsync(CreateUserDTO? dto)
     {

@@ -26,6 +26,6 @@ public interface IUserService
 
     Task RemoveAsync(Guid id);
 
-    Task<List<InvoiceRowDTO>> GetUserInvoiceRowsAsync(Guid userId);
+    //Task<List<InvoiceRowDTO>> GetUserInvoiceRowsAsync(Guid userId);
 
 }
